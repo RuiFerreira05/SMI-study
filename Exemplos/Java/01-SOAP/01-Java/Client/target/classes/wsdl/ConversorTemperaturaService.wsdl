@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<definitions
+    xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+    xmlns:wsp="http://www.w3.org/ns/ws-policy"
+    xmlns:wsp1_2="http://schemas.xmlsoap.org/ws/2004/09/policy"
+    xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="http://servidor.soap.ws/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:ns1="http://enidh.cd/temperatura"
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    targetNamespace="http://servidor.soap.ws/"
+    name="ConversorTemperaturaService">
+
+    <types>
+        <xsd:schema targetNamespace="http://enidh.cd/temperatura" xmlns:ns0="http://enidh.cd/temperatura" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:complexType name="celsiusParaFahrenheit">
+                <xsd:sequence>
+                    <xsd:element name="celsius" type="xsd:double"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="celsiusParaFahrenheitResponse">
+                <xsd:sequence>
+                    <xsd:element name="return" type="xsd:double"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="fahrenheitParaCelsius">
+                <xsd:sequence>
+                    <xsd:element name="fahrenheit" type="xsd:double"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="fahrenheitParaCelsiusResponse">
+                <xsd:sequence>
+                    <xsd:element name="return" type="xsd:double"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:element name="celsiusParaFahrenheit" type="ns0:celsiusParaFahrenheit"/>
+            <xsd:element name="celsiusParaFahrenheitResponse" type="ns0:celsiusParaFahrenheitResponse"/>
+            <xsd:element name="fahrenheitParaCelsius" type="ns0:fahrenheitParaCelsius"/>
+            <xsd:element name="fahrenheitParaCelsiusResponse" type="ns0:fahrenheitParaCelsiusResponse"/>
+        </xsd:schema>
+    </types>
+
+    <message name="fahrenheitParaCelsius">
+        <part name="parameters" element="ns1:fahrenheitParaCelsius"/>
+    </message>
+    <message name="fahrenheitParaCelsiusResponse">
+        <part name="parameters" element="ns1:fahrenheitParaCelsiusResponse"/>
+    </message>
+    <message name="celsiusParaFahrenheit">
+        <part name="parameters" element="ns1:celsiusParaFahrenheit"/>
+    </message>
+    <message name="celsiusParaFahrenheitResponse">
+        <part name="parameters" element="ns1:celsiusParaFahrenheitResponse"/>
+    </message>
+
+    <portType name="IConversorTemperatura">
+        <operation name="fahrenheitParaCelsius">
+            <input message="tns:fahrenheitParaCelsius"/>
+            <output message="tns:fahrenheitParaCelsiusResponse"/>
+        </operation>
+        <operation name="celsiusParaFahrenheit">
+            <input message="tns:celsiusParaFahrenheit"/>
+            <output message="tns:celsiusParaFahrenheitResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="ConversorTemperaturaPortBinding" type="tns:IConversorTemperatura">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <operation name="fahrenheitParaCelsius">
+            <soap:operation soapAction="http://servidor.soap.ws/fahrenheitParaCelsius"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+        <operation name="celsiusParaFahrenheit">
+            <soap:operation soapAction="http://servidor.soap.ws/celsiusParaFahrenheit"/>
+            <input><soap:body use="literal"/></input>
+            <output><soap:body use="literal"/></output>
+        </operation>
+    </binding>
+
+    <service name="ConversorTemperaturaService">
+        <port name="ConversorTemperaturaPort" binding="tns:ConversorTemperaturaPortBinding">
+            <soap:address location="http://localhost:8080/temperatura"/>
+        </port>
+    </service>
+</definitions>

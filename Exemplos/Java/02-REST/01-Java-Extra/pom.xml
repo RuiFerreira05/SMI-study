@@ -1,0 +1,28 @@
+<project
+		xmlns="http://maven.apache.org/POM/4.0.0"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    
+    <parent>
+        <groupId>smi.ws.java.rest</groupId>
+		<artifactId>smi.ws.java.rest</artifactId>
+		<version>semver.24.25</version>
+    </parent>
+
+    <groupId>smi.ws.java.rest.extra</groupId>
+	<artifactId>smi.ws.java.rest.extra</artifactId>
+	
+	<packaging>pom</packaging>
+	
+	<name>Java WS REST Extra</name>
+	
+    <description>Web Services REST Examples in Java - Extra examples</description>
+    	
+    <modules>
+        <module>BookStore</module>
+		<module>Countries</module>
+		<module>StarWars</module>
+    </modules>
+</project>

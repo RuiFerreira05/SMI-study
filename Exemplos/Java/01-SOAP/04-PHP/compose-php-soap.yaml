@@ -1,0 +1,9 @@
+services:
+  php-apache:
+    image: php-apache-ws-soap-rest-image
+    container_name: servidor_php_soap
+    hostname: phpweb.local
+    ports:
+      - "80:80"
+    volumes:
+      - ./web:/var/www/html

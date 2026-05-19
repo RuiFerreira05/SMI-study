@@ -1,0 +1,98 @@
+openapi: 3.0.0
+info:
+  title: API de Conversão de Temperatura
+  description: API REST para converter temperaturas entre Celsius e Fahrenheit
+  version: "1.0.0"
+
+servers:
+  - url: http://localhost:9091/api
+    description: Versão Java - Spring
+  - url: http://localhost:9096/api
+    description: Versão Java - JAX-RS
+  - url: http://localhost:9093/api
+    description: Versão Python
+  - url: http://localhost:9094/api
+    description: Versão PHP - Bare
+  - url: http://localhost:9095/api
+    description: Versão PHP - Framework Slim
+
+paths:
+  /celsiusParaFahrenheit:
+    get:
+      summary: Converte temperatura de Celsius para Fahrenheit
+      parameters:
+        - in: query
+          name: celsius
+          required: true
+          schema:
+            type: number
+          description: Temperatura em graus Celsius
+      responses:
+        '200':
+          description: Resultado da conversão
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fahrenheit:
+                    type: number
+                    example: 32.0
+        '400':
+          description: Requisição malformada (parâmetro inválido)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+        '500':
+          description: Erro interno do servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+
+  /fahrenheitParaCelsius:
+    get:
+      summary: Converte temperatura de Fahrenheit para Celsius
+      parameters:
+        - in: query
+          name: fahrenheit
+          required: true
+          schema:
+            type: number
+          description: Temperatura em graus Fahrenheit
+      responses:
+        '200':
+          description: Resultado da conversão
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  celsius:
+                    type: number
+                    example: 0.0
+        '400':
+          description: Requisição malformada (parâmetro inválido)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+        '500':
+          description: Erro interno do servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Erro'
+
+components:
+  schemas:
+    Erro:
+      type: object
+      properties:
+        codigo:
+          type: integer
+          example: 400
+        mensagem:
+          type: string
+          example: "Parâmetro inválido: 'celsius' deve ser um número"

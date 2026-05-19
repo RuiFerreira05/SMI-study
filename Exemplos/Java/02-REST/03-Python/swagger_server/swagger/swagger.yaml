@@ -1,0 +1,107 @@
+openapi: 3.0.0
+info:
+  title: API de Conversão de Temperatura
+  description: API REST para converter temperaturas entre Celsius e Fahrenheit
+  version: 1.0.0
+servers:
+- url: http://host.docker.internal:9091/api
+  description: Versão Java
+- url: http://host.docker.internal:9092/api
+  description: Versão Python
+- url: http://host.docker.internalt:9093/api
+  description: Versão PHP
+paths:
+  /celsiusParaFahrenheit:
+    get:
+      summary: Converte temperatura de Celsius para Fahrenheit
+      operationId: celsius_para_fahrenheit_get
+      parameters:
+      - name: celsius
+        in: query
+        description: Temperatura em graus Celsius
+        required: true
+        style: form
+        explode: true
+        schema:
+          type: number
+      responses:
+        "200":
+          description: Resultado da conversão
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/inline_response_200"
+        "400":
+          description: Requisição malformada (parâmetro inválido)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erro"
+        "500":
+          description: Erro interno do servidor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erro"
+      x-openapi-router-controller: swagger_server.controllers.default_controller
+  /fahrenheitParaCelsius:
+    get:
+      summary: Converte temperatura de Fahrenheit para Celsius
+      operationId: fahrenheit_para_celsius_get
+      parameters:
+      - name: fahrenheit
+        in: query
+        description: Temperatura em graus Fahrenheit
+        required: true
+        style: form
+        explode: true
+        schema:
+          type: number
+      responses:
+        "200":
+          description: Resultado da conversão
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/inline_response_200_1"
+        "400":
+          description: Requisição malformada (parâmetro inválido)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erro"
+        "500":
+          description: Erro interno do servidor
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erro"
+      x-openapi-router-controller: swagger_server.controllers.default_controller
+components:
+  schemas:
+    Erro:
+      type: object
+      properties:
+        codigo:
+          type: integer
+          example: 400
+        mensagem:
+          type: string
+          example: "Parâmetro inválido: 'celsius' deve ser um número"
+    inline_response_200:
+      type: object
+      properties:
+        fahrenheit:
+          type: number
+          example: 32
+      example:
+        fahrenheit: 32
+    inline_response_200_1:
+      type: object
+      properties:
+        celsius:
+          type: number
+          example: 0
+      example:
+        celsius: 0
+

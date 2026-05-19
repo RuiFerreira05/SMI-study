@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ServiceLocations>
+    <Locations>
+		<Location>
+			<ServiceEndPoint>http://localhost/ConversorTemperaturaService.php?wsdl</ServiceEndPoint>
+			<Description>Interno (localhost)</Description>
+		</Location>
+		
+		<Location>
+			<ServiceEndPoint>http://host.docker.internal:8080/temperatura?wsdl</ServiceEndPoint>
+			<Description>Externo (host.docker.internal)</Description>
+		</Location>
+    </Locations>
+</ServiceLocations>

@@ -1,0 +1,36 @@
+#
+# Ativar o motor de reescrita de URL do Apache (mod_rewrite)
+#
+RewriteEngine On
+
+#
+# Verifica se o ficheiro solicitado não existe fisicamente no sistema de ficheiros.
+#
+# %{REQUEST_FILENAME} -> é o caminho físico (no disco) do URL pedido
+#
+# !-f significa "não é um ficheiro".
+#
+# isto permite que ficheiros existentes (como index.html ou style.css) afetem a regra (Rule) seguinte.
+#
+#
+# ^api/([^/]+)$					-> Corresponde a qualquer URL que comece por api/ seguido de uma única palavra ou segmento (ex: temperatura)
+#
+# ([^/]+)						-> Captura esse segmento — tudo até à próxima / — e guarda-o como $1
+#
+# api/$1.php					-> Reescreve a URL para apontar para um ficheiro .php correspondente dentro da pasta api (ex: api/temperatura.php)
+#
+# [QSA,L]
+# QSA (Query String Append)		-> Adiciona a query string original à nova URL (por exemplo, ?valor=25)
+# L (Last)						-> Indica ao servidor Apache parar aqui se esta regra corresponder (impede que outras regras sejam aplicadas a seguir)
+
+RewriteCond %{REQUEST_FILENAME} !-f
+
+RewriteCond %{REQUEST_URI} !\.php$
+
+RewriteRule ^api/([^/]+)$ api/$1.php [QSA,L]
+
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "*"
+</IfModule>

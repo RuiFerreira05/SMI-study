@@ -1,0 +1,87 @@
+<project
+		xmlns="http://maven.apache.org/POM/4.0.0"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+	<parent>
+		<groupId>smi.ws.java.rest</groupId>
+		<artifactId>smi.ws.java.rest</artifactId>
+		<version>semver.24.25</version>
+	</parent>
+	
+	<groupId>smi.ws.java.rest.temperature</groupId>
+	<artifactId>smi.ws.java.rest.temperature</artifactId>
+	
+    <packaging>pom</packaging>
+	
+	<name>Java WS REST Temperature</name>
+	
+	<description>Web Services REST Examples in Java - Temperature Conversion</description>
+	
+    <properties>    
+        <maven-assembly-plugin.version>3.7.1</maven-assembly-plugin.version>
+        <maven-compiler-plugin.version>3.14.0</maven-compiler-plugin.version>
+        <maven-dependency-plugin.version>3.8.1</maven-dependency-plugin.version>
+        <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
+        
+        <spring-boot-starter-parent.version>2.7.18</spring-boot-starter-parent.version>
+        
+        <springdoc-version>1.7.0</springdoc-version>
+        
+        <spring-plugin-core.version>2.0.0.RELEASE</spring-plugin-core.version>
+        
+        <jackson-datatype-threetenbp.version>2.6.4</jackson-datatype-threetenbp.version>
+        <jackson-databind-nullable.version>0.2.6</jackson-databind-nullable.version>
+		
+		<jersey.version>3.0.0</jersey.version>
+		
+		<jakarta.ws.rs.version>3.0.0</jakarta.ws.rs.version>
+    </properties>
+    
+    <build>
+        <!-- Lock down plugins versions to avoid using Maven defaults. -->     
+        <pluginManagement>
+            <plugins>
+                
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot-starter-parent.version}</version>
+                </plugin>
+                
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-assembly-plugin</artifactId>
+                    <version>${maven-assembly-plugin.version}</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>                            
+                    <version>${maven-compiler-plugin.version}</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <version>${maven-dependency-plugin.version}</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>                            
+                    <version>${maven-jar-plugin.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+    
+    <modules>
+		<module>Server-Spring</module>
+		<module>Server-JAX-RS</module>
+		<module>Server-Tomcat</module>
+        <module>Client</module>
+    </modules>
+</project>

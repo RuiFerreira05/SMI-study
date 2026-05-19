@@ -1,0 +1,87 @@
+<project
+		xmlns="http://maven.apache.org/POM/4.0.0"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    
+    <parent>
+        <groupId>smi.ws.java.rest.extra.countries</groupId>
+		<artifactId>smi.ws.java.rest.extra.countries</artifactId>
+		<version>semver.24.25</version>
+    </parent>
+	
+    <groupId>smi.ws.java.rest.extra.countries.server</groupId>
+    <artifactId>smi.ws.java.rest.extra.countries.server</artifactId>
+			
+    <packaging>war</packaging>
+	
+	<name>Java WS REST Extra - Countries - Server (Tomcat)</name>
+	
+	<description>Web Services REST Examples in Java - Extra examples - Countries - Server deploy on Apache Tomcat</description>
+  
+    <properties>
+		<java.version>11</java.version>
+		
+		<JarFileName>ServiceCountriesREST-Tomcat</JarFileName>
+        
+        <war.deploy.name>${JarFileName}</war.deploy.name>
+    </properties>
+		
+    <dependencies>
+        <!-- JUnit - Begin -->        
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+        </dependency>
+        <!-- JUnit - End -->
+
+        <!-- Commons Logging - Begin -->
+        <dependency>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+        </dependency>
+        <!-- Commons Logging - End -->
+		
+        <!-- Jersey - Begin -->
+        <dependency>
+            <groupId>com.sun.jersey</groupId>
+            <artifactId>jersey-servlet</artifactId>
+        </dependency>
+    
+        <dependency>
+            <groupId>com.sun.jersey</groupId>
+            <artifactId>jersey-json</artifactId>
+        </dependency>        
+        <!-- Jersey - End -->
+    </dependencies>
+	
+    <build>
+
+        <plugins>
+            <!-- Compile the code using a specific java version (not maven defaults) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+					
+                <configuration>
+                    <release>${java.version}</release>
+                </configuration>
+            </plugin>
+
+            <!-- Generate the WAR file -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+
+                <configuration>
+                    <warName>${war.deploy.name}</warName>
+
+                    <!-- web.xml is not mandatory since JavaEE 5 -->
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

@@ -1,0 +1,6 @@
+RewriteEngine On
+
+# Reescreve a URL /temperatura para o arquivo ConversorTemperaturaService.php
+RewriteRule ^temperatura$ ConversorTemperaturaService.php [L]
+
+

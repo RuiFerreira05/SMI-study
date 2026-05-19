@@ -1,0 +1,92 @@
+<project
+		xmlns="http://maven.apache.org/POM/4.0.0"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    
+    <parent>
+        <groupId>smi.ws.java.rest.extra</groupId>
+		<artifactId>smi.ws.java.rest.extra</artifactId>
+		<version>semver.24.25</version>
+    </parent>
+
+    <groupId>smi.ws.java.rest.extra.countries</groupId>
+	<artifactId>smi.ws.java.rest.extra.countries</artifactId>
+	
+	<packaging>pom</packaging>
+	
+	<name>Java WS REST Extra - Countries</name>
+	
+    <description>Web Services REST Examples in Java - Extra examples - Countries</description>
+	
+	<properties>
+		<junit.version>4.13.2</junit.version>
+        <commons-logging.version>1.3.0</commons-logging.version>
+		<jersey.version>1.18.3</jersey.version>
+		
+		<gson.version>2.10.1</gson.version>
+		<jackson.version>2.17.0</jackson.version>
+	</properties>
+	
+	<dependencyManagement>
+        <dependencies>
+            <!-- Junit - Begin -->
+            <dependency>
+                <groupId>junit</groupId>
+                <artifactId>junit</artifactId>
+                <version>${junit.version}</version>
+            </dependency>
+            <!-- Junit - End -->
+			
+            <!-- Commons Logging - Begin -->
+            <dependency>
+                <groupId>commons-logging</groupId>
+                <artifactId>commons-logging</artifactId>
+                <version>${commons-logging.version}</version>
+            </dependency>
+            <!-- Commons Logging - End -->
+
+			<!-- Jersey - Begin -->
+			<dependency>
+				<groupId>com.sun.jersey</groupId>
+				<artifactId>jersey-servlet</artifactId>
+				<version>${jersey.version}</version>
+			</dependency>
+		
+			<dependency>
+				<groupId>com.sun.jersey</groupId>
+				<artifactId>jersey-json</artifactId>
+				<version>${jersey.version}</version>
+			</dependency>        
+			<!-- Jersey - End -->
+
+			<!-- Google JSON - Begin -->
+            <dependency>
+                <groupId>com.google.code.gson</groupId>
+                <artifactId>gson</artifactId>
+                <version>${gson.version}</version>
+            </dependency>
+            <!-- Google JSON - End -->
+            
+            <!-- Jackson (Google JSON Alternative) - Begin -->
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-core</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-databind</artifactId>
+                <version>${jackson.version}</version>
+            </dependency>
+            <!-- Jackson (Google JSON Alternative) - End -->
+		</dependencies>
+	</dependencyManagement>
+    	
+    <modules>
+        <module>Server</module>
+		<module>Client</module>
+    </modules>
+</project>

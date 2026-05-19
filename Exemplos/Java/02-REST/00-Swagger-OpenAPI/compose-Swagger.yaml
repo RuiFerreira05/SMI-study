@@ -1,0 +1,16 @@
+services:
+  swagger-editor:
+    image: swaggerapi/swagger-editor
+    container_name: swagger-editor
+    ports:
+      - "8090:8080"
+
+#  swagger-ui:
+#    image: swaggerapi/swagger-ui
+#    container_name: swagger-ui
+#    ports:
+#      - "8091:8080"
+#    volumes:
+#      - ./api:/usr/share/nginx/html/doc
+#    environment:
+#      SWAGGER_JSON: /doc/api.yaml

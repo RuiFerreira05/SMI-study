@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ServiceLocations>
+    <Locations>
+		<Location>
+			<ServiceEndPoint>http://host.docker.internal:9091/api/</ServiceEndPoint>
+			<Description>Java - Externo (host.docker.internal)</Description>
+		</Location>
+		
+		<Location>
+			<ServiceEndPoint>http://host.docker.internal:9093/api/</ServiceEndPoint>
+			<Description>Python - Externo (host.docker.internal)</Description>
+		</Location>
+		
+		<Location>
+			<ServiceEndPoint>http://host.docker.internal:9094/api/</ServiceEndPoint>
+			<Description>PHP - Externo Bare (host.docker.internal)</Description>
+		</Location>
+		
+		<Location>
+			<ServiceEndPoint>http://host.docker.internal:9095/api/</ServiceEndPoint>
+			<Description>PHP - Externo Slim (host.docker.internal)</Description>
+		</Location>
+		
+		<Location>
+			<ServiceEndPoint>http://localhost/api/</ServiceEndPoint>
+			<Description>PHP - Interno</Description>
+		</Location>
+    </Locations>
+</ServiceLocations>

@@ -1,0 +1,10 @@
+# Ignorar scripts windows
+*.bat 
+
+# Ignorar ficheiros "Docker"
+.dockerignore
+Dockerfile
+docker-compose.yaml
+
+# Ignorar ficheiros auxiliares de criação do ficheiro WSDL
+*.txt

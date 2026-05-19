@@ -1,0 +1,17 @@
+services:
+  # Contentor para suportar o ambiente de execução da UC de SMI
+  web:
+    image: smi.ubuntu.2025.2026.v1
+    container_name: smi-web-v1
+    hostname: smi.web.v1
+    volumes:
+      - ./Exemplos/PHP:/examples-php
+      - ./Exemplos/PHP-Resolucoes:/examples-php-res
+      - ./Exemplos/Java:/examples-java
+    ports:
+      - "222:22"
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+      - "8443:8443"
+      - "3306:3306"
